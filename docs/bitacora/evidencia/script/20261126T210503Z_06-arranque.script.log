@@ -1,0 +1,238 @@
+== Esperando a que oralab-26ai este healthy (max. 5 min) ==
+ intento 1: healthy
+== Estado final ==
+oralab-26ai Up 14 minutes (healthy)
+== Registro de arranque (docker logs) ==
+Expanding prebuilt database files.
+Starting Oracle Net Listener.
+Oracle Net Listener started.
+Starting Oracle AI Database instance FREE.
+Oracle AI Database instance FREE started.
+
+The Oracle base remains unchanged with value /opt/oracle
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Thu Nov 26 20:51:33 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> 
+User altered.
+
+SQL> 
+User altered.
+
+SQL> 
+Session altered.
+
+SQL> 
+User altered.
+
+SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+The Oracle base remains unchanged with value /opt/oracle
+#########################
+DATABASE IS READY TO USE!
+#########################
+The following output is now a tail of the alert.log:
+ALTER PLUGGABLE DATABASE "FREEPDB1" SAVE STATE
+Completed: ALTER PLUGGABLE DATABASE "FREEPDB1" SAVE STATE
+2026-11-26T20:51:31.991732+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726293 whereas allowed drift is 5000000
+2026-11-26T20:51:33.918720+00:00
+FREEPDB1(3):TABLE AUDSYS.AUD$UNIFIED: ADDED INTERVAL PARTITION SYS_P576 (4532) VALUES LESS THAN (TIMESTAMP' 2026-11-27 00:00:00')
+2026-11-26T20:51:34.140902+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726294 with drift 1000000
+2026-11-26T20:51:37.056763+00:00
+===========================================================
+Dumping current patch information
+===========================================================
+No patches have been applied
+===========================================================
+2026-11-26T20:51:37.616756+00:00
+FREEPDB1(3):Resize operation completed for file# 13, fname /opt/oracle/oradata/FREE/FREEPDB1/sysaux01.dbf, old size 409600K, new size 419840K
+2026-11-26T20:51:42.025576+00:00
+TABLE SYS.WRP$_REPORTS: ADDED AUTOLIST FRAGMENT SYS_P465 (3) VALUES (( 1518998245, TO_DATE(' 2026-11-23 00:00:00', 'syyyy-mm-dd hh24:mi:ss', 'nls_calendar=gregorian') ))
+TABLE SYS.WRP$_REPORTS_DETAILS: ADDED AUTOLIST FRAGMENT SYS_P466 (3) VALUES (( 1518998245, TO_DATE(' 2026-11-23 00:00:00', 'syyyy-mm-dd hh24:mi:ss', 'nls_calendar=gregorian') ))
+TABLE SYS.WRP$_REPORTS_TIME_BANDS: ADDED AUTOLIST FRAGMENT SYS_P469 (3) VALUES (( 1518998245, TO_DATE(' 2026-11-23 00:00:00', 'syyyy-mm-dd hh24:mi:ss', 'nls_calendar=gregorian') ))
+2026-11-26T20:52:01.053963+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726322 whereas allowed drift is 5000000
+2026-11-26T20:52:03.117134+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726323 with drift 1000000
+2026-11-26T20:52:18.834060+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726339 whereas allowed drift is 5000000
+2026-11-26T20:52:20.873199+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726340 with drift 1000000
+2026-11-26T20:52:48.695391+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726370 whereas allowed drift is 5000000
+2026-11-26T20:52:51.753524+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726371 with drift 1000000
+2026-11-26T20:53:18.568215+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726400 whereas allowed drift is 5000000
+2026-11-26T20:53:21.621794+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726401 with drift 1000000
+2026-11-26T20:53:48.450678+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726429 whereas allowed drift is 5000000
+2026-11-26T20:53:50.493676+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726430 with drift 1000000
+2026-11-26T20:54:17.329460+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726458 whereas allowed drift is 5000000
+2026-11-26T20:54:19.371248+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726459 with drift 1000000
+2026-11-26T20:54:47.225467+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726488 whereas allowed drift is 5000000
+2026-11-26T20:54:49.274606+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726489 with drift 1000000
+2026-11-26T20:55:05.003275+00:00
+--ATTENTION--
+Time stalled at 678542400
+2026-11-26T20:55:06.038985+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726506 with drift 1000000
+2026-11-26T20:55:34.901173+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726536 whereas allowed drift is 5000000
+2026-11-26T20:55:37.959539+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726537 with drift 1000000
+2026-11-26T20:56:04.783732+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726566 whereas allowed drift is 5000000
+2026-11-26T20:56:07.841951+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726567 with drift 1000000
+2026-11-26T20:56:33.655942+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726595 whereas allowed drift is 5000000
+2026-11-26T20:56:36.710325+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726596 with drift 1000000
+2026-11-26T20:57:03.525983+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726624 whereas allowed drift is 5000000
+2026-11-26T20:57:05.572625+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726625 with drift 1000000
+2026-11-26T20:57:33.422223+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726654 whereas allowed drift is 5000000
+2026-11-26T20:57:35.460309+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726655 with drift 1000000
+2026-11-26T20:57:51.200927+00:00
+--ATTENTION--
+Time stalled at 844542400
+2026-11-26T20:57:52.238157+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726672 with drift 1000000
+2026-11-26T20:58:20.990107+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726702 whereas allowed drift is 5000000
+2026-11-26T20:58:23.026213+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726703 with drift 1000000
+2026-11-26T20:58:50.777767+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726732 whereas allowed drift is 5000000
+2026-11-26T20:58:53.819798+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726733 with drift 1000000
+2026-11-26T20:59:20.541449+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726762 whereas allowed drift is 5000000
+2026-11-26T20:59:23.579607+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726763 with drift 1000000
+2026-11-26T20:59:50.316718+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726791 whereas allowed drift is 5000000
+2026-11-26T20:59:52.348897+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726792 with drift 1000000
+2026-11-26T21:00:20.089243+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726821 whereas allowed drift is 5000000
+2026-11-26T21:00:22.128893+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726822 with drift 1000000
+2026-11-26T21:00:37.809823+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726839 whereas allowed drift is 5000000
+2026-11-26T21:00:40.845719+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726840 with drift 1000000
+2026-11-26T21:01:07.555556+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726869 whereas allowed drift is 5000000
+2026-11-26T21:01:10.600048+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726870 with drift 1000000
+2026-11-26T21:01:37.315843+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726898 whereas allowed drift is 5000000
+2026-11-26T21:01:39.355122+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726899 with drift 1000000
+2026-11-26T21:02:07.070708+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795726928 whereas allowed drift is 5000000
+2026-11-26T21:02:09.105345+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726929 with drift 1000000
+2026-11-26T21:02:36.857349+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726958 whereas allowed drift is 5000000
+2026-11-26T21:02:39.895312+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726959 with drift 1000000
+2026-11-26T21:03:06.660314+00:00
+--ATTENTION--
+Time drifted backward by (2000000) micro seconds at 1795726988 whereas allowed drift is 5000000
+2026-11-26T21:03:09.707634+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795726989 with drift 1000000
+2026-11-26T21:03:23.457180+00:00
+--ATTENTION--
+Time stalled at 1176542400
+2026-11-26T21:03:24.490884+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795727004 with drift 1000000
+2026-11-26T21:03:53.331533+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795727034 whereas allowed drift is 5000000
+2026-11-26T21:03:55.373480+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795727035 with drift 1000000
+2026-11-26T21:04:23.213903+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795727064 whereas allowed drift is 5000000
+2026-11-26T21:04:25.252342+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795727065 with drift 1000000
+2026-11-26T21:04:53.066501+00:00
+--ATTENTION--
+Time drifted backward by (1000000) micro seconds at 1795727094 whereas allowed drift is 5000000
+2026-11-26T21:04:55.109858+00:00
+--ATTENTION--
+Time stall, backward drift ended at 1795727095 with drift 1000000
