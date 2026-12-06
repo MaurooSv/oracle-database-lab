@@ -1,0 +1,60 @@
+== 1. Procesos de la instancia FREE (docker top = ps dentro del contenedor) ==
+33173               54321               53500               db_pmon_FREE
+33180               54321               50736               db_clmn_FREE
+33183               54321               51660               db_psp0_FREE
+33186               54321               64516               db_vktm_FREE
+33190               54321               53796               db_gen0_FREE
+33193               54321               80172               db_mman_FREE
+33198               54321               52120               db_gen2_FREE
+33200               54321               50312               db_diag_FREE
+33202               54321               51648               db_ofsd_FREE
+33204               54321               51376               db_gwpd_FREE
+33206               54321               84844               db_dbrm_FREE
+33208               54321               52540               db_vkrm_FREE
+33210               54321               70332               db_pman_FREE
+33212               54321               61540               db_dia0_FREE
+33214               54321               133924              db_dbw0_FREE
+   ... total de procesos de background (db_*_FREE en 26ai; ora_*_FREE en versiones anteriores): 56
+== 2. Procesos servidor (uno por sesión dedicada) y listener ==
+33028               54321               /opt/oracle/product/26ai/dbhomeFree/bin/tnslsnr LISTENER -inherit
+   (si no ves ningún oracleFREE es que no hay sesiones abiertas por red: abre SQLcl en otra terminal y repite)
+== 3. Memoria del contenedor (incluye la SGA) ==
+NAME          MEM USAGE / LIMIT     CPU %
+oralab-26ai   1.886GiB / 3.827GiB   4.76%
+== 4. La base de datos en disco: archivos del CDB y de FREEPDB1 ==
+drwxr-x--- 2 oracle oinstall 4.0K Dec  6 01:01 FREEPDB1
+-rw-r----- 1 oracle oinstall  18M Dec  6 02:42 control01.ctl
+-rw-r----- 1 oracle oinstall  18M Dec  6 02:42 control02.ctl
+drwxr-x--- 2 oracle oinstall 4.0K Oct 18 04:40 pdbseed
+-rw-r----- 1 oracle oinstall 201M Dec  6 01:25 redo01.log
+-rw-r----- 1 oracle oinstall 201M Dec  6 02:42 redo02.log
+-rw-r----- 1 oracle oinstall 201M Dec  6 01:22 redo03.log
+-rw-r----- 1 oracle oinstall 721M Dec  6 02:33 sysaux01.dbf
+-rw-r----- 1 oracle oinstall 1.1G Dec  6 02:34 system01.dbf
+-rw-r----- 1 oracle oinstall  21M Dec  5 22:26 temp01.dbf
+-rw-r----- 1 oracle oinstall  56M Dec  6 02:34 undotbs01.dbf
+-rw-r----- 1 oracle oinstall 7.1M Dec  6 01:30 users01.dbf
+-- FREEPDB1 --
+-rw-r----- 1 oracle oinstall 101M Dec  6 01:30 academia01.dbf
+-rw-r----- 1 oracle oinstall 101M Dec  6 01:30 clinica01.dbf
+-rw-r----- 1 oracle oinstall 101M Dec  6 01:30 fintech01.dbf
+-rw-r----- 1 oracle oinstall 101M Dec  6 01:30 logistica01.dbf
+-rw-r----- 1 oracle oinstall 101M Dec  6 01:30 retail01.dbf
+-rw-r----- 1 oracle oinstall 481M Dec  6 02:42 sysaux01.dbf
+-rw-r----- 1 oracle oinstall 311M Dec  6 02:42 system01.dbf
+-rw-r----- 1 oracle oinstall  21M Dec  5 22:28 temp01.dbf
+-rw-r----- 1 oracle oinstall 101M Dec  6 02:42 undotbs01.dbf
+-rw-r----- 1 oracle oinstall  73M Dec  6 01:30 users01.dbf
+== 5. Listener: servicios registrados ==
+Uptime                    0 days 1 hr. 20 min. 48 sec
+Default Service           FREE
+Listening Endpoints Summary...
+Services Summary...
+Service "5e1706e2311507e3e0630b00580ada81" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "FREE" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "FREEXDB" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "freepdb1" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
