@@ -1,0 +1,89 @@
+SQL Format Cleared
+
+== 1. Modelo de gestión de memoria: ¿quién reparte? ==
+
+NAME                                 DISPLAY_VALU
+------------------------------------ ------------
+db_cache_size                        0           
+memory_size                          0           
+memory_target                        0           
+pga_aggregate_limit                  2G          
+pga_aggregate_target                 512M        
+sga_max_size                         1536M       
+sga_target                           1536M       
+shared_pool_size                     0           
+
+== 2. La SGA: el resumen que imprime STARTUP (v$sga) ==
+
+NAME                                         MB
+------------------------------------ ----------
+Fixed Size                                  4.9
+Variable Size                               736
+Database Buffers                            784
+Redo Buffers                                4.3
+
+== 3. Componentes de la SGA y si se pueden redimensionar (v$sgainfo) ==
+
+NAME                                         MB RES
+------------------------------------ ---------- ---
+Maximum SGA Size                         1529.2 No 
+Buffer Cache Size                           784 Yes
+Shared Pool Size                            704 Yes
+Startup overhead in Shared Pool           222.6 No 
+Shared IO Pool Size                          80 Yes
+Free SGA Memory Available                    16    
+Large Pool Size                              16 Yes
+Granule Size                                 16 No 
+Fixed SGA Size                              4.9 No 
+Redo Buffers                                4.3 No 
+Data Transfer Cache Size                      0 Yes
+Java Pool Size                                0 Yes
+Vector Memory Area Size                       0 No 
+In-Memory Area Size                           0 No 
+Streams Pool Size                             0 Yes
+
+== 4. Reparto dinámico con ASMM: tamaño actual y operaciones de ajuste (v$sga_dynamic_components) ==
+
+COMPONENT                       ACTUAL_MB     MIN_MB  FIJADO_MB    AJUSTES
+------------------------------ ---------- ---------- ---------- ----------
+shared pool                           704        704          0          0
+DEFAULT buffer cache                  704        704          0          0
+Shared IO Pool                         80         80         80          0
+large pool                             16         16          0          0
+
+== 5. Asesor: ¿qué pasaría con otra SGA_TARGET? (factor 1 = tamaño actual) ==
+
+    SGA_MB     FACTOR TIEMPO_BD_ESTIMADO LECTURAS_FISICAS_EST
+---------- ---------- ------------------ --------------------
+       768         .5             1.1683                30783
+      1152        .75                  1                20812
+      1536          1                  1                20812
+      1920       1.25                  1                20812
+      2304        1.5                  1                20812
+      2688       1.75                  1                20812
+      3072          2                  1                20812
+
+== 6. La PGA: memoria privada de cada proceso (v$pgastat) ==
+
+NAME                                      VALOR UNIDAD  
+------------------------------------ ---------- --------
+aggregate PGA target parameter              512 MB      
+aggregate PGA auto target                   170 MB      
+total PGA inuse                           323.9 MB      
+total PGA allocated                       394.3 MB      
+maximum PGA allocated                     561.5 MB      
+over allocation count                         0         
+cache hit percentage                        100 percent 
+
+== 7. Los procesos que más PGA usan ahora mismo (v$process) ==
+
+PNAME    SPID                       USADA_MB ASIGNADA_MB  MAXIMA_MB
+-------- ------------------------ ---------- ----------- ----------
+M006     6041                           25.1        29.1       82.6
+J000     8053                            1.9        28.8       37.3
+ARC0     5747                           12.1        13.1       13.1
+ARC1     5749                           12.1        13.1       13.1
+ARC2     5751                           12.1        12.8       12.8
+ARC3     5753                           12.1        12.8       12.8
+M002     6029                            8.8        10.5       15.7
+M003     6033                            7.6           9       11.1
